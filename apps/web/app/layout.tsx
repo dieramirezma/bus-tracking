@@ -16,10 +16,26 @@ const firaCondensed = Fira_Sans_Condensed({
   weight: ["500", "600"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bus-tracking.dieramirezma.dev";
+const TITLE = "bus-tracking · buses troncales de Bogotá en vivo";
+const DESCRIPTION =
+  "Posición en tiempo real de los buses troncales y duales de Bogotá, con sus rutas y estaciones. Proyecto independiente con datos abiertos GTFS Realtime de TRANSMILENIO S.A.";
+
+// og:image y twitter:image salen de app/opengraph-image.png y app/twitter-image.png (convención de Next).
 export const metadata: Metadata = {
-  title: "bus-tracking · buses troncales de Bogotá en vivo",
-  description:
-    "Posición en tiempo real de los buses troncales y duales de Bogotá, con sus rutas y estaciones. Proyecto independiente con datos abiertos GTFS Realtime de TRANSMILENIO S.A.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "bus-tracking",
+    locale: "es_CO",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {

@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://bus-tracking.dieramirezma.dev";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: `${SITE}/` }];
+}
